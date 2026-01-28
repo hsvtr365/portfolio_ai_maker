@@ -1,0 +1,198 @@
+
+0) Health / 메타
+GET /health
+
+용도: 프로세스 체크
+
+응답:
+
+{ "ok": true }
+
+GET /api/version
+
+용도: 스키마/빌드 버전 확인
+
+{ "api_version": "1.0.0", "profile_schema": "1.0.0" }
+
+1) 포트폴리오(원천 HTML) 업로드 / 파싱
+POST /api/profile/upload
+
+용도: 노션 export HTML 업로드 → 파싱 → data/profile.json 저장
+
+요청: multipart/form-data
+
+file: HTML
+
+응답:
+
+{
+  "profile_id": "profile_current",
+  "content_hash": "sha256:...",
+  "generated_at": "2026-01-21T09:00:00+09:00",
+  "stats": { "projects": 12, "career": 1, "evidence": 183 }
+}
+
+GET /api/profile
+
+용도: 현재 profile.json 요약(전체 덤프는 무거우면 비권장)
+
+응답:
+
+{
+  "profile_id": "profile_current",
+  "page_title": "개발자 김수지",
+  "stats": { "projects": 12, "career": 1, "evidence": 183 },
+  "generated_at": "..."
+}
+
+GET /api/profile/raw
+
+용도: profile.json 원문 다운로드/디버그(옵션)
+
+응답: application/json (파일 그대로)
+
+2) JD 입력(링크/텍스트) → 추출/구조화
+POST /api/jd/extract
+
+용도: JD URL 또는 텍스트 입력 → jd.json 생성 저장
+
+요청(JSON) — 둘 중 하나:
+
+{ "url": "https://..." }
+
+
+또는
+
+{ "text": "채용공고 본문..." }
+
+
+응답:
+
+{
+  "jd_id": "jd_01J...ULID",
+  "source": { "type": "url", "value": "https://..." },
+  "stats": { "requirements": 8, "preferred": 4, "keywords": 22 }
+}
+
+GET /api/jd/{jd_id}
+
+용도: 추출된 jd 요약/확인
+
+응답:
+
+{
+  "jd_id": "jd_...",
+  "title": "...",
+  "company": "...",
+  "keywords": ["Spring", "MySQL", "..."]
+}
+
+GET /api/jd/{jd_id}/raw
+
+용도: jd.json 원문(옵션)
+
+3) 생성(매칭/문구 생성/HTML 출력)
+POST /api/generate
+
+용도: profile.json + jd.json → 매칭/생성 → 결과 HTML 저장
+
+요청(JSON):
+
+{
+  "jd_id": "jd_01J...",
+  "options": {
+    "top_projects": 3,
+    "tone": "professional",
+    "language": "ko",
+    "include_gap_analysis": true
+  }
+}
+
+
+응답:
+
+{
+  "gen_id": "gen_01J...ULID",
+  "status": "done",
+  "outputs": {
+    "resume_url": "/r/gen_01J...",
+    "portfolio_url": "/p/gen_01J...",
+    "evidence_url": "/api/gen/gen_01J.../evidence"
+  }
+}
+
+GET /api/gen/{gen_id}
+
+용도: 생성 결과 메타(상태/경로)
+
+{
+  "gen_id": "gen_...",
+  "status": "done",
+  "created_at": "...",
+  "files": {
+    "resume_html": "data/gen/.../resume.html",
+    "portfolio_html": "data/gen/.../portfolio.html",
+    "pdf": null
+  }
+}
+
+GET /api/gen/{gen_id}/evidence
+
+용도: 생성에 사용된 근거 목록(팩트체크/디버그)
+
+{
+  "gen_id": "gen_...",
+  "used_evidence_ids": ["ev_000021", "ev_000104"],
+  "mapping": [
+    { "section": "resume.summary", "evidence_ids": ["ev_..."] }
+  ]
+}
+
+4) 결과물 서빙(정적 HTML)
+
+이게 저사양 최적화의 핵심: Next가 아니라 FastAPI가 “파일 그대로” 반환
+
+GET /r/{gen_id}
+
+용도: 이력서 HTML 페이지 제공
+
+응답: text/html (저장된 resume.html 그대로)
+
+GET /p/{gen_id}
+
+용도: 포트폴리오 HTML 페이지 제공
+
+응답: text/html (저장된 portfolio.html 그대로)
+
+5) PDF Export (선택)
+POST /api/export/pdf
+
+용도: resume/portfolio 중 하나를 PDF 생성 후 저장
+
+요청(JSON):
+
+{ "gen_id": "gen_01J...", "target": "resume" }
+
+
+응답:
+
+{
+  "gen_id": "gen_...",
+  "target": "resume",
+  "pdf_url": "/d/gen_.../resume.pdf"
+}
+
+GET /d/{gen_id}/{filename}
+
+용도: 생성된 PDF 파일 다운로드
+
+예: /d/gen_.../resume.pdf
+
+6) (옵션) 정리/삭제
+
+저사양 서버면 디스크 정리가 필요할 수 있음.
+
+DELETE /api/jd/{jd_id}
+DELETE /api/gen/{gen_id}
+
+용도: 결과물/중간 산출물 삭제

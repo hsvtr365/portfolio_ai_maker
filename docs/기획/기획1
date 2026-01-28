@@ -1,0 +1,77 @@
+권장 스택 (MVP 기준)
+Frontend / Web
+
+Next.js (App Router) + TypeScript
+
+Tailwind CSS (템플릿/프린트 CSS까지 빠름)
+
+(선택) shadcn/ui: 폼/탭/토스트 정도만
+
+Backend
+
+FastAPI + Uvicorn
+
+Pydantic v2: profile.json, jd.json, generated.json 스키마 검증에 필수
+
+httpx: JD URL fetch
+
+BeautifulSoup4 + lxml: HTML 파싱(노션 export / JD 페이지 둘 다)
+
+(선택) readability-lxml: JD 본문 추출 품질 올림
+
+LLM / 문맥 조립 (핵심)
+
+(권장) OpenAI API (생성/요약/구조화)
+
+(선택) Embeddings + Vector store
+
+가볍게: sqlite-vec 또는 Chroma(로컬)
+
+더 단단하게: pgvector(Postgres) (MVP엔 과함)
+
+매칭은 “키워드 + 임베딩 혼합”이 품질/재현성 좋음
+
+PDF Export
+
+Playwright (서버에서 페이지 렌더 → PDF)
+
+CSS print 최적화랑 궁합 좋음
+
+대안: Puppeteer(비슷), 하지만 Playwright가 안정적임
+
+Storage
+
+MVP: 파일 기반 저장
+
+data/profile.json
+
+data/jd/{hash}.json
+
+data/gen/{id}/resume.html, portfolio.html, out.pdf
+
+(선택) SQLite: 생성 결과 목록/히스토리만 관리(나중에 UI에서 리스트 필요해지면)
+
+Auth / 보안
+
+MVP: 공유 토큰 URL(ULID/UUID) 로 접근
+
+(선택) NextAuth (로그인 필요해지면 그때)
+
+DevOps / 배포
+
+Docker Compose
+
+next / api / (optional) nginx
+
+Nginx (리버스 프록시, 캐시, 큰 파일 업로드 안정화)
+
+S3 호환 스토리지(선택): PDF/HTML 결과 저장 분리(나중)
+
+관측/로그
+
+FastAPI: structlog 또는 기본 logging(JSON 포맷)
+
+Next.js: 기본 로깅 + Sentry(선택)
+
+
+

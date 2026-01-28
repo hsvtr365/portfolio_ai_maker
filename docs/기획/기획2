@@ -1,0 +1,297 @@
+JR 기반 맞춤 이력서/포트폴리오 자동 생성 시스템
+
+(Next.js + FastAPI, 저사양 단독 서버용)
+
+1. 프로젝트 목적
+
+채용공고(JD/JR) URL 또는 텍스트를 입력하면
+이미 작성해둔 원천 포트폴리오(노션 export HTML) 를 기반으로
+
+JD 문맥을 이해하고
+
+내 경력/프로젝트 중 가장 적합한 근거를 선택
+
+맞춤 이력서 / 맞춤 포트폴리오 페이지를 자동 생성
+
+웹 URL로 제공하거나 PDF로 출력하여 바로 제출 가능하게 한다.
+
+핵심은 복붙 자동화가 아니라, 근거 기반 문맥 조립 + 문구 생성이다.
+
+2. 핵심 설계 원칙
+2.1 원천 데이터 원칙
+
+원천은 노션 export HTML
+
+시스템 내에서 이력을 직접 편집하지 않는다.
+
+HTML → profile.json 1회 파싱 후 재사용
+
+HTML이 바뀔 때만 다시 파싱
+
+2.2 생성 원칙
+
+없는 경험/성과는 생성 금지
+
+모든 생성 문장은 원천 근거(evidence) 를 기반으로 조립
+
+JD에 따라 선택·재정렬·요약·리라이트만 수행
+
+2.3 인프라 원칙
+
+AWS 미사용
+
+Oracle Linux 단독 서버
+
+Docker / Nginx 미사용
+
+프로세스 수 최소화
+
+결과물은 정적 HTML/PDF로 생성하여 런타임 비용 최소화
+
+3. 전체 아키텍처
+3.1 구성 개요
+[Client Browser]
+   |
+   |  (입력/관리 UI)
+   v
+[Next.js]  ── API 호출 ──>  [FastAPI]
+   |                          |
+   |                          | 1) HTML 파싱
+   |                          | 2) JD 추출
+   |                          | 3) 매칭/생성
+   |                          | 4) HTML/PDF 생성
+   |
+   └── 결과 페이지 이동 ──>  FastAPI static HTML/PDF
+
+3.2 역할 분리
+Next.js (경량 UI 전용)
+
+포트폴리오 HTML 업로드 화면
+
+JD URL / 텍스트 입력 화면
+
+생성 상태 확인
+
+결과 페이지 링크 제공
+
+결과 문서 자체는 렌더링하지 않음
+
+FastAPI (핵심 로직 + 결과 서빙)
+
+HTML 파싱 → profile.json 생성
+
+JD URL/텍스트 파싱 → jd.json 생성
+
+profile + jd 매칭 → 문서 구조 생성
+
+결과물 HTML/PDF 파일 생성
+
+생성된 파일을 정적 파일로 직접 서빙
+
+4. 데이터 설계
+4.1 profile.json (원천 파싱 결과, 1개)
+
+노션 export HTML을 1회 파싱하여 생성
+
+이후 모든 JD 처리에서 재사용
+
+구조:
+
+person (이름, headline)
+
+stacks (raw + 정규화)
+
+education
+
+career
+
+projects
+
+evidence (문장/불릿 단위 근거 인덱스)
+
+profile.json은 “파일이지만 사실상 내 이력 DB 스냅샷” 역할
+
+4.2 jd.json (JD 입력마다 생성)
+
+회사명, 직무명
+
+요구사항 / 우대사항
+
+업무 내용
+
+키워드(기술/도메인)
+
+4.3 generated 결과물
+
+resume.html
+
+portfolio.html
+
+output.pdf
+
+모두 파일로 저장 후 재사용
+
+5. 핵심 로직
+5.1 포트폴리오 파싱 (1회)
+
+Notion export HTML 구조 전용 파서
+
+섹션 기준:
+
+Stacks
+
+Education
+
+Career
+
+Projects (toggle 단위)
+
+프로젝트/경력 문장을 evidence chunk로 분해하여 ID 부여
+
+5.2 JD 처리
+
+URL 입력 시:
+
+HTML fetch
+
+본문 추출 (readability / bs4)
+
+실패 시 텍스트 직접 입력
+
+JD를 구조화된 JSON으로 변환
+
+5.3 매칭 & 문맥 조립
+
+JD 키워드 ↔ evidence 검색
+
+프로젝트/경력 점수화
+
+상위 N개 근거 선택
+
+선택된 근거만 사용하여:
+
+이력서 요약
+
+프로젝트 설명
+
+JD 적합성 문구 생성
+
+생성은 “글쓰기”가 아니라 선택 + 재조립 + 요약이다.
+
+6. 결과물 구성
+6.1 Resume 페이지
+
+Header (이름/타이틀)
+
+JD 맞춤 요약(3~5줄)
+
+Skills (JD 기반 재정렬)
+
+Experience (JD 관련 업무 중심)
+
+Selected Projects (2~4개)
+
+6.2 Portfolio 페이지
+
+“이 JD에 맞춘 포트폴리오” 선언
+
+Top 프로젝트 상세
+
+역할 / 기술 / 문제 / 해결 / 성과
+
+JD 요구사항과의 연결 설명
+
+6.3 PDF
+
+HTML 결과 페이지를 Playwright로 1회 렌더
+
+파일로 저장
+
+이후 다운로드는 정적 파일 제공
+
+7. 기술 스택 (최소 구성)
+Backend
+
+FastAPI
+
+Uvicorn (worker 1)
+
+Pydantic
+
+BeautifulSoup4 + lxml
+
+httpx
+
+readability-lxml (선택)
+
+Playwright (PDF 필요 시)
+
+Frontend
+
+Next.js
+
+TypeScript
+
+Tailwind CSS (선택)
+
+저장
+
+DB 미사용
+
+파일 기반
+
+data/
+  profile.json
+  jd/
+  gen/
+
+8. 운영 방식
+
+systemd로 FastAPI / Next.js 각각 1프로세스 실행
+
+HTTPS는 외부 종단 또는 내부 HTTP 운영
+
+캐시/프록시 없음 → 대신 정적 결과물로 부하 최소화
+
+9. Django 사용 여부 결론
+
+현재 단계에서는 Django 불필요
+
+이유:
+
+DB 중심 CRUD/관리 UI 없음
+
+인증/권한 없음
+
+운영형 웹서비스 아님
+
+Django는 “관리/운영/계정/DB 중심 서비스”로 확장될 때 도입 검토
+
+10. 개발 단계 요약
+
+FastAPI 최소 템플릿 세팅
+
+노션 HTML → profile.json 파서 구현
+
+JD 파서 구현
+
+매칭/생성 로직 구현
+
+HTML 템플릿 + PDF 출력
+
+Next.js 입력 UI 연결
+
+최종 요약
+
+JSON 기반, 1회 파싱
+
+FastAPI 중심
+
+정적 결과물
+
+저사양 서버 최적
+
+문맥 기반 근거 조립
+
+이 구조는 미니프로젝트로도 완성 가능하고,
+나중에 DB/Django로 확장해도 설계를 갈아엎지 않아도 되는 방향이다.

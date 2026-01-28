@@ -1,0 +1,693 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-01-21T11:20:56+09:00",
+  "source": {
+    "type": "notion_export_html",
+    "filename": "개발자 김수지 2571ab70c2664b74b01fed93bb0d42d5.html",
+    "content_hash": "sha256:32637954d50f97fa0801fb1a7aadc5365c2430a9cd927243ba4bacf0d7efacee",
+    "page_title": "개발자 김수지"
+  },
+  "person": {
+    "display_name": "김수지",
+    "headline": "새로운 것에 도전하는 개발자. 프론트, 백, 서버 등 가리지 않는 AI 시대에 살아남기에 적합한 인재",
+    "links": [
+      { "label": "GitHub", "url": "" },
+      { "label": "Blog", "url": "" },
+      { "label": "Portfolio", "url": "" }
+    ],
+    "contacts": {
+      "email": "",
+      "phone": ""
+    }
+  },
+  "stacks": {
+    "raw_lines": [
+      "java, spring, nodejs",
+      "javascript, typescript, css, bootstrap, svelteKit",
+      "aws, git, sql",
+      "go, docker, hyperladger fabric, Linux shell, tomcat",
+      "※ 자바,스프링부트에 강점이 있으며 이외에 필요에 따라 언어를 가리지 않고 사용합니다."
+    ],
+    "items": [
+      { "category": "language", "name": "Java" },
+      { "category": "language", "name": "JavaScript" },
+      { "category": "language", "name": "TypeScript" },
+      { "category": "language", "name": "Go" },
+      { "category": "backend", "name": "Spring" },
+      { "category": "backend", "name": "Node.js" },
+      { "category": "frontend", "name": "CSS" },
+      { "category": "frontend", "name": "Bootstrap" },
+      { "category": "frontend", "name": "SvelteKit" },
+      { "category": "devops", "name": "AWS" },
+      { "category": "devops", "name": "Git" },
+      { "category": "devops", "name": "Docker" },
+      { "category": "devops", "name": "Linux shell" },
+      { "category": "devops", "name": "Tomcat" },
+      { "category": "devops", "name": "Hyperledger Fabric" },
+      { "category": "db", "name": "SQL" }
+    ]
+  },
+  "education": [
+    {
+      "edu_id": "edu_0001",
+      "school": "검정고시",
+      "major": null,
+      "minor": null,
+      "period": { "start": null, "end": "2011-08" },
+      "note": "고교 졸업"
+    },
+    {
+      "edu_id": "edu_0002",
+      "school": "건국대학교",
+      "major": "영상학과",
+      "minor": null,
+      "period": { "start": "2012-03", "end": "2016-08" },
+      "note": "학사, 성적 3.29/4.5"
+    },
+    {
+      "edu_id": "edu_0003",
+      "school": "건국대학교",
+      "major": "영화학과",
+      "minor": null,
+      "period": { "start": "2012-03", "end": "2016-08" },
+      "note": "부전공"
+    },
+    {
+      "edu_id": "edu_0004",
+      "school": "가상현실 및 증강현실 콘텐츠개발 교육",
+      "major": null,
+      "minor": null,
+      "period": { "start": "2017-05", "end": "2017-11" },
+      "note": "교육이수"
+    },
+    {
+      "edu_id": "edu_0005",
+      "school": "VR콘텐츠 전문가 양성 교육",
+      "major": null,
+      "minor": null,
+      "period": { "start": "2018-12", "end": "2019-02" },
+      "note": "교육이수"
+    }
+  ],
+  "career": [],
+  "projects": [
+    {
+      "project_id": "prj_0001",
+      "title": "서울신용보증 자영업지원센터 고용산재고도화",
+      "aliases": [],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": "서울신용보증",
+        "team_size": 4,
+        "my_role": "관리자/사용자 페이지 고도화"
+      },
+      "meta": {
+        "participation_scope": [
+          "프로세스 분석: 10%",
+          "개발일정관리: 50%",
+          "관리자 페이지 고용산재 고도화: 50%",
+          "사용자 페이지 고용산재 고도화: 100%",
+          "산출물 문서작성: 90%"
+        ],
+        "participation_count": 4,
+        "environment": [],
+        "tech_stack": []
+      },
+      "description_raw": [
+        "사용자 페이지 접속: https://www.seoulsbdc.or.kr/main.do",
+        "서울 신용보증 소상공인 종합지원포털 고용/산재보험 신청 및 조회페이지, 관리자 페이지 고도화",
+        "기존 DB 마이그레이션과 요청사항 정리를 함께 진행"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "https://www.seoulsbdc.or.kr/main.do" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["public", "migration", "admin"]
+    },
+    {
+      "project_id": "prj_0002",
+      "title": "K-Goods shop 신규 홈페이지",
+      "aliases": ["K-Goods shop"],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": "K-Goods",
+        "team_size": 2,
+        "my_role": "설계/개발"
+      },
+      "meta": {
+        "participation_scope": [
+          "프로세스 분석: 50%",
+          "개발일정관리: 100%",
+          "관리자 페이지 개발: 50%",
+          "쇼핑몰 프론트 서버 개발: 30%",
+          "쇼핑몰 백서버 개발: 50%",
+          "DB 분석 설계: 100%",
+          "산출물 문서작성: 30%"
+        ],
+        "participation_count": 2,
+        "environment": [
+          "linux",
+          "gitlab-runner",
+          "git",
+          "ssh",
+          "shell",
+          "maven",
+          "tomcat",
+          "jar",
+          "nginx"
+        ],
+        "tech_stack": [
+          "java",
+          "mariadb",
+          "jpa",
+          "thymeleaf",
+          "html",
+          "python",
+          "spring batch"
+        ]
+      },
+      "description_raw": [
+        "전자상거래 플랫폼(K-Goods) 관리자 및 사용자용 웹사이트 신규 구축",
+        "레거시 소스의 비표준 구조/스파게티 코드로 전면 재구축 진행",
+        "Python 기반 기존 API 테스트 및 로컬 검증 수행, 추가 코드 수정",
+        "주소 컬럼/다중 값 컬럼 분리 등 DB 정규화 및 마이그레이션 스크립트 작성",
+        "퇴사 인력 발생에도 일정 지연 없이 단독 설계·개발 지속"
+      ],
+      "highlights": [
+        {
+          "type": "achievement",
+          "text": "레거시 DB 구조 정규화 및 마이그레이션 프로시저 작성",
+          "metrics": []
+        }
+      ],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["ecommerce", "migration", "admin"]
+    },
+    {
+      "project_id": "prj_0003",
+      "title": "KIAT 첨단산업 인재양성 통합 플랫폼 구축 사업 2차 - 관리자 개발",
+      "aliases": [],
+      "period": { "start": "2025-01", "end": "2025-05" },
+      "context": {
+        "organization": "KIAT",
+        "team_size": null,
+        "my_role": "관리자 개발"
+      },
+      "meta": {
+        "participation_scope": ["개발기획, 관리자 개발(초기) 100%"],
+        "participation_count": null,
+        "environment": [
+          "linux",
+          "gitlab-runner",
+          "git",
+          "ssh",
+          "shell",
+          "maven",
+          "tomcat",
+          "jar",
+          "nginx"
+        ],
+        "tech_stack": ["java", "mariadb", "jpa", "thymeleaf", "html", "css"]
+      },
+      "description_raw": [
+        "관리자 페이지 개발 일체 담당",
+        "코드 메뉴/권한관리 등 요구사항 기반 화면정의 및 구현",
+        "다수 프로젝트 병행 진행, 인수인계 수행"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["admin", "education"]
+    },
+    {
+      "project_id": "prj_0004",
+      "title": "리눅스 설치부터 GITLAB CI/CD 구축",
+      "aliases": ["GitLab Runner 구축"],
+      "period": { "start": "2024-10-29", "end": "2025-01-03" },
+      "context": {
+        "organization": null,
+        "team_size": null,
+        "my_role": "CI/CD 구축"
+      },
+      "meta": {
+        "participation_scope": ["구축 100%"],
+        "participation_count": null,
+        "environment": [
+          "linux",
+          "gitlab-runner",
+          "git",
+          "ssh",
+          "shell",
+          "maven",
+          "gradle",
+          "tomcat",
+          "jar",
+          "nginx"
+        ],
+        "tech_stack": []
+      },
+      "description_raw": [
+        "OS 설치, 패키지 자동 업데이트 설정, SSH 보안 강화, 계정/키 설정",
+        "GitLab Runner 기반 배포 자동화 환경 구축",
+        "Gradle/Maven/Node.js 프로젝트별 빌드/배포 스크립트 구성"
+      ],
+      "highlights": [
+        {
+          "type": "achievement",
+          "text": "GitLab Runner 기반 빌드·배포 자동화 구축",
+          "metrics": []
+        }
+      ],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["cicd", "devops"]
+    },
+    {
+      "project_id": "prj_0005",
+      "title": "KIAT 첨단산업 인재양성 통합 플랫폼 구축 사업 1차 - 관리자 개발",
+      "aliases": [],
+      "period": { "start": "2024-07", "end": "2024-11" },
+      "context": {
+        "organization": "KIAT",
+        "team_size": null,
+        "my_role": "관리자 개발"
+      },
+      "meta": {
+        "participation_scope": [
+          "사업 기획서 및 프로세스 분석: 30%",
+          "화면정의서 작성: 80%",
+          "개발일정관리",
+          "플랫폼 관리자 페이지 개발: 90%",
+          "추가 요구사항 반영 개발: 100%",
+          "시큐어코딩: 100%",
+          "산출물 문서작성: 30%"
+        ],
+        "participation_count": null,
+        "environment": [
+          "linux",
+          "gitlab-runner",
+          "git",
+          "ssh",
+          "shell",
+          "maven",
+          "tomcat",
+          "jar",
+          "nginx"
+        ],
+        "tech_stack": ["java", "mariadb", "jpa", "thymeleaf", "html"]
+      },
+      "description_raw": [
+        "신규 관리자 시스템 전담 개발",
+        "스프링 시큐리티, JPA, 인증·인가 구조 구성",
+        "eGov 프레임워크 기반 구조 적용 및 최신 버전 도입"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["admin", "security"]
+    },
+    {
+      "project_id": "prj_0006",
+      "title": "삼성카드 IT 인프라 교체 및 구조개선 - 청구서 아카이빙",
+      "aliases": [],
+      "period": { "start": "2024-03", "end": "2024-06" },
+      "context": {
+        "organization": "삼성카드",
+        "team_size": 2,
+        "my_role": "청구서 마이그레이션"
+      },
+      "meta": {
+        "participation_scope": [
+          "JAVA 기반 프로그램 일괄",
+          "Oracle 11g → 19c 마이그레이션 데이터 검증/추출/입력",
+          "개발문서 및 이행/테스트 문서 작성"
+        ],
+        "participation_count": 2,
+        "environment": [
+          "oracle19c",
+          "window server 2019",
+          "jeus",
+          "webtob 5"
+        ],
+        "tech_stack": ["java"]
+      },
+      "description_raw": [
+        "실물 청구서 자동화 프로그램 및 PDF 생성/인쇄/전송 시스템",
+        "Oracle 버전업 및 서버 성능 업그레이드 목적",
+        "기존 DM 솔루션과 유사한 관리자 페이지/배치 프로그램"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["migration", "enterprise"]
+    },
+    {
+      "project_id": "prj_0007",
+      "title": "브라우저 인증핀 고도화",
+      "aliases": ["SWPIN 고도화"],
+      "period": { "start": "2024-02", "end": "2024-03" },
+      "context": {
+        "organization": "SWPIN",
+        "team_size": 2,
+        "my_role": "프론트/백 고도화"
+      },
+      "meta": {
+        "participation_scope": [
+          "프론트 수정",
+          "DB 수정 및 추가",
+          "프로젝트 일정/이슈 관리"
+        ],
+        "participation_count": 2,
+        "environment": [
+          "Mysql 8",
+          "CentOS 8",
+          "내장 톰캣",
+          "nginx",
+          "프론트: nodejs, typescript, webpack, react, css",
+          "백: Java 11, Spring Boot, gradle, JPA(mariadb)"
+        ],
+        "tech_stack": [
+          "TypeScript",
+          "React",
+          "Webpack",
+          "Babel",
+          "Node RSA",
+          "PKI",
+          "JWT"
+        ]
+      },
+      "description_raw": [
+        "브라우저 기반 보안 간편인증 & 2차 인증 솔루션 고도화",
+        "OAuth2.0 스프링시큐리티 표준 적용, JWT 액세스 토큰 형식 변경"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["security", "oauth2"]
+    },
+    {
+      "project_id": "prj_0008",
+      "title": "브라우저 인증핀",
+      "aliases": ["SWPIN"],
+      "period": { "start": "2023", "end": "2023" },
+      "context": {
+        "organization": "SWPIN",
+        "team_size": 2,
+        "my_role": "관리자/서비스 개발"
+      },
+      "meta": {
+        "participation_scope": [
+          "관리자 화면 정의",
+          "DB 수정 및 추가",
+          "관리자 페이지 개발",
+          "프로젝트 일정/이슈 관리"
+        ],
+        "participation_count": 2,
+        "environment": [
+          "Mysql 8",
+          "CentOS 8",
+          "프론트: nodejs, typescript, webpack, react, css",
+          "백: Java 17, Spring Boot, gradle, JPA(mariadb)"
+        ],
+        "tech_stack": [
+          "TypeScript",
+          "React",
+          "Webpack",
+          "Babel",
+          "Node RSA",
+          "PKI",
+          "JWT"
+        ]
+      },
+      "description_raw": [
+        "MSA 시스템에 맞지 않는 MVC JSP 구조 고도화",
+        "레거시 코드 대부분을 새로 작성",
+        "사용자 등록/인증/변경/해지 기능 및 프론트 기능 추가"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["security", "legacy"]
+    },
+    {
+      "project_id": "prj_0009",
+      "title": "SWDID 시스템 개발 프로젝트",
+      "aliases": [],
+      "period": { "start": "2023", "end": "2023" },
+      "context": {
+        "organization": "SWDID",
+        "team_size": 4,
+        "my_role": "관리자/블록체인 네트워크 구축"
+      },
+      "meta": {
+        "participation_scope": [
+          "관리자 화면 정의/ERD",
+          "관리자 페이지 개발",
+          "블록체인 네트워크 구성 및 관리",
+          "프로젝트 일정/이슈 관리"
+        ],
+        "participation_count": 4,
+        "environment": [
+          "Mysql 8",
+          "OpenJdk 1.8",
+          "CentOS 8",
+          "Tomcat 8.5"
+        ],
+        "tech_stack": ["go", "yaml", "shell", "java", "javascript", "fabric sdk", "docker"]
+      },
+      "description_raw": [
+        "DID 개념 기반 차세대 신원증명 시스템",
+        "Hyperledger Fabric 기반 네트워크 생성",
+        "Go 체인코드 구현 및 품질인증 완료"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["blockchain", "identity"]
+    },
+    {
+      "project_id": "prj_0010",
+      "title": "쓰래기종량기 앱 개발사업",
+      "aliases": [],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": null,
+        "team_size": 1,
+        "my_role": "단독 개발"
+      },
+      "meta": {
+        "participation_scope": [
+          "관리자 화면 정의/ERD",
+          "관리자 페이지 개발",
+          "앱 개발 전반"
+        ],
+        "participation_count": 1,
+        "environment": [
+          "Mysql 8",
+          "OpenJdk 1.8",
+          "Rocky Linux 8.5",
+          "Tomcat 8.5"
+        ],
+        "tech_stack": ["java", "javascript", "css", "android sdk"]
+      },
+      "description_raw": [
+        "NFC 태그 기반 쓰래기종량기 앱 및 관리자페이지 구현",
+        "HCE 방식으로 RFID 카드를 백그라운드에서 동작"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["android", "nfc"]
+    },
+    {
+      "project_id": "prj_0011",
+      "title": "쓰래기종량제 앱 관리 시스템",
+      "aliases": [],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": null,
+        "team_size": null,
+        "my_role": "관리자 페이지 개발"
+      },
+      "meta": {
+        "participation_scope": [],
+        "participation_count": null,
+        "environment": [],
+        "tech_stack": ["java", "bootstrap"]
+      },
+      "description_raw": [
+        "Java 웹 기반 관리자 페이지 CRUD",
+        "부트스트랩 기반 admin 템플릿 사용"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["admin", "crud"]
+    },
+    {
+      "project_id": "prj_0012",
+      "title": "쓰래기종량제 앱",
+      "aliases": [],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": null,
+        "team_size": null,
+        "my_role": "Android 앱 개발"
+      },
+      "meta": {
+        "participation_scope": [],
+        "participation_count": null,
+        "environment": [],
+        "tech_stack": ["java", "android"]
+      },
+      "description_raw": [
+        "Java Android 앱",
+        "HCE 방식 RFID 카드 백그라운드 동작 구현",
+        "APDU 프로토콜 등 신규 개념 학습 및 적용"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["android", "hce"]
+    },
+    {
+      "project_id": "prj_0013",
+      "title": "행정안전부 차세대 문서유통 사업 - 블록체인 네트워크 구축",
+      "aliases": [],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": "행정안전부",
+        "team_size": 3,
+        "my_role": "블록체인 네트워크 구축"
+      },
+      "meta": {
+        "participation_scope": [
+          "블록체인 네트워크 구축",
+          "블록체인 가속기 연동",
+          "Java REST API 개발",
+          "체인코드 작성"
+        ],
+        "participation_count": 3,
+        "environment": ["Hyperledger Fabric 1.4"],
+        "tech_stack": ["go", "yaml", "linux", "java", "javascript", "fabric sdk", "docker"]
+      },
+      "description_raw": [
+        "전자문서유통 통합포털 블록체인 팀 소속",
+        "문서 진본성 검증 및 데이터 동기화 시스템 구축",
+        "docker-compose 기반 블록체인 네트워크 구성",
+        "보안 문제로 내부 코드/프로세스 일부 비공개"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["blockchain", "public"]
+    },
+    {
+      "project_id": "prj_0014",
+      "title": "DirectMessage Solution",
+      "aliases": ["DM 솔루션"],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": "다수 고객사",
+        "team_size": 1,
+        "my_role": "DM 관리자 페이지 개발"
+      },
+      "meta": {
+        "participation_scope": ["DM 관리자 페이지 개발"],
+        "participation_count": 1,
+        "environment": [],
+        "tech_stack": ["html", "css", "ASP", "java", "sql", "javascript", "shell"]
+      },
+      "description_raw": [
+        "삼성화재, KB증권, 농협생명, 신한카드, 흥국생명 등 파견",
+        "현장 상주/단기 유지보수 및 추가 요청사항 반영"
+      ],
+      "highlights": [],
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+      "tags": ["maintenance", "enterprise"]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_000001",
+      "text": "레거시 DB 구조 정규화 및 마이그레이션 스크립트 작성",
+      "source_ref": { "type": "project", "id": "prj_0002" },
+      "section_path": ["projects", "K-Goods shop 신규 홈페이지"],
+      "tags": ["db", "migration"],
+      "spans": {
+        "html": { "selector_hint": "details summary:contains('K-Goods')", "index": 0 },
+        "text_offset": null
+      }
+    },
+    {
+      "evidence_id": "ev_000002",
+      "text": "GitLab Runner 기반 빌드·배포 자동화 구축",
+      "source_ref": { "type": "project", "id": "prj_0004" },
+      "section_path": ["projects", "리눅스 설치부터 GITLAB CI/CD 구축"],
+      "tags": ["cicd", "gitlab"],
+      "spans": {
+        "html": { "selector_hint": "details summary:contains('GITLAB CI/CD')", "index": 0 },
+        "text_offset": null
+      }
+    },
+    {
+      "evidence_id": "ev_000003",
+      "text": "블록체인 네트워크 구축 및 체인코드 작성",
+      "source_ref": { "type": "project", "id": "prj_0013" },
+      "section_path": ["projects", "행정안전부 차세대 문서유통 사업 - 블록체인 네트워크 구축"],
+      "tags": ["blockchain", "fabric"],
+      "spans": {
+        "html": { "selector_hint": "details summary:contains('문서유통')", "index": 0 },
+        "text_offset": null
+      }
+    },
+    {
+      "evidence_id": "ev_000004",
+      "text": "HCE 방식 NFC 앱 개발",
+      "source_ref": { "type": "project", "id": "prj_0012" },
+      "section_path": ["projects", "쓰래기종량제 앱"],
+      "tags": ["android", "hce"],
+      "spans": {
+        "html": { "selector_hint": "details summary:contains('쓰래기종량제 앱')", "index": 0 },
+        "text_offset": null
+      }
+    }
+  ],
+  "index": {
+    "keyword_map": {
+      "migration": ["ev_000001"],
+      "gitlab runner": ["ev_000002"],
+      "blockchain": ["ev_000003"],
+      "hce": ["ev_000004"]
+    }
+  }
+}

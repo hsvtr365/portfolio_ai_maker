@@ -1,0 +1,15 @@
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
+node_modules/
+.next/
+dist/
+
+.env
+.env.*
+!.env.example
+
+fastapi-api-template/data/gen/
+fastapi-api-template/data/jd/*.pdf

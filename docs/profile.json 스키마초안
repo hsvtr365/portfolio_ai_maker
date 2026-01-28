@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-01-21T09:00:00+09:00",
+  "source": {
+    "type": "notion_export_html",
+    "filename": "개발자 김수지 ....html",
+    "content_hash": "sha256:...",
+    "page_title": "개발자 김수지"
+  },
+
+  "person": {
+    "display_name": "김수지",
+    "headline": "새로운 것에 도전하는 개발자. ...",
+    "links": [
+      { "label": "GitHub", "url": "" },
+      { "label": "Blog", "url": "" },
+      { "label": "Portfolio", "url": "" }
+    ],
+    "contacts": {
+      "email": "",
+      "phone": ""
+    }
+  },
+
+  "stacks": {
+    "raw_lines": [
+      "Language: Java, JavaScript ...",
+      "Backend: Spring Boot ...",
+      "DB: MySQL ..."
+    ],
+    "items": [
+      { "category": "language", "name": "Java" },
+      { "category": "language", "name": "JavaScript" },
+      { "category": "backend", "name": "Spring Boot" },
+      { "category": "frontend", "name": "Svelte" },
+      { "category": "db", "name": "MySQL" }
+    ]
+  },
+
+  "education": [
+    {
+      "edu_id": "edu_0001",
+      "school": "건국대학교",
+      "major": "영상학과",
+      "minor": "영화학과",
+      "period": { "start": "2012-03", "end": "2016-08" },
+      "note": ""
+    }
+  ],
+
+  "career": [
+    {
+      "career_id": "car_0001",
+      "company": "소프트제국",
+      "role": "개발자",
+      "employment_type": "full_time",
+      "period": { "start": "2019-03-01", "end": null },
+      "summary": [
+        "레거시 시스템 유지보수",
+        "신규 서비스 개발"
+      ],
+      "projects_ref": ["prj_0001", "prj_0002"],
+      "tech": ["Java", "Spring", "Oracle", "MySQL"]
+    }
+  ],
+
+  "projects": [
+    {
+      "project_id": "prj_0001",
+      "title": "K-Goods shop 신규 홈페이지",
+      "aliases": [],
+      "period": { "start": null, "end": null },
+      "context": {
+        "organization": "K-GoodsShop",
+        "team_size": null,
+        "my_role": null
+      },
+
+      "meta": {
+        "participation_scope": [],
+        "participation_count": null,
+        "environment": [],
+        "tech_stack": []
+      },
+
+      "description_raw": [
+        "…(원문 문장/줄바꿈 유지)…",
+        "…"
+      ],
+
+      "highlights": [
+        {
+          "type": "achievement",
+          "text": "DB 정규화 및 데이터 마이그레이션 수행",
+          "metrics": []
+        }
+      ],
+
+      "links": [
+        { "label": "Service", "url": "" },
+        { "label": "Repo", "url": "" }
+      ],
+
+      "tags": ["ecommerce", "migration", "payment"]
+    }
+  ],
+
+  "evidence": [
+    {
+      "evidence_id": "ev_000001",
+      "text": "DB 정규화 및 데이터 마이그레이션 ...",
+      "source_ref": { "type": "project", "id": "prj_0001" },
+      "section_path": ["projects", "K-Goods shop 신규 홈페이지"],
+      "tags": ["db", "migration"],
+      "spans": {
+        "html": { "selector_hint": "ul.toggle > li details ...", "index": 0 },
+        "text_offset": null
+      }
+    }
+  ],
+
+  "index": {
+    "keyword_map": {
+      "spring boot": ["ev_000010", "ev_000021"],
+      "mysql": ["ev_000001"],
+      "migration": ["ev_000001"]
+    }
+  }
+}
